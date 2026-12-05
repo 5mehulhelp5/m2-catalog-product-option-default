@@ -2,6 +2,12 @@
 
 declare(strict_types=1);
 
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
 namespace Infrangible\CatalogProductOptionDefault\Plugin\Catalog\Ui\DataProvider\Product\Form\Modifier;
 
 use FeWeDev\Base\Arrays;
@@ -10,23 +16,30 @@ use Magento\Ui\Component\Form\Element\DataType\Text;
 use Magento\Ui\Component\Form\Field;
 
 /**
- * @author      Andreas Knollmann
- * @copyright   2014-2025 Softwareentwicklung Andreas Knollmann
- * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ * Adds the column "Default" to the values of select options in the product form.
  */
 class CustomOptions
 {
     public const FIELD_DEFAULT_NAME = 'default';
 
-    /** @var Arrays */
-    protected $arrays;
-
-    public function __construct(Arrays $arrays)
+    /**
+     * @param Arrays $arrays
+     */
+    public function __construct(protected Arrays $arrays)
     {
-        $this->arrays = $arrays;
     }
 
     /**
+     * Adds the checkbox "Default" to the grid of values of select options.
+     *
+     * @param \Magento\Catalog\Ui\DataProvider\Product\Form\Modifier\CustomOptions $subject
+     * @param array $meta
+     *
+     * @phpstan-param array<int|string, mixed> $meta
+     *
+     * @return array
+     * @phpstan-return array<int|string, mixed>
+     *
      * @noinspection PhpUnusedParameterInspection
      */
     public function afterModifyMeta(
@@ -54,6 +67,13 @@ class CustomOptions
         );
     }
 
+    /**
+     * Returns the configuration of the checkbox "Default".
+     *
+     * @param int $sortOrder
+     *
+     * @return array<string, mixed>
+     */
     protected function getDefaultFieldConfig(int $sortOrder): array
     {
         return [

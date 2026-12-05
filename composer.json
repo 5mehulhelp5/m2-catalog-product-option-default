@@ -1,8 +1,8 @@
 {
     "name": "infrangible/m2-catalog-product-option-default",
-    "description": "Lets you mark one value of a drop-down option as default. It is used automatically when a product is added to the cart without a choice for that option.",
+    "description": "Lets you mark default values of select options. They are used automatically when a product is added to the cart without a choice for that option.",
     "type": "magento2-module",
-    "version": "1.0.4",
+    "version": "2.0.0",
     "license": "MIT",
     "keywords": [
         "Magento",
@@ -14,7 +14,7 @@
         "default drop-down option",
         "add to cart without option choice"
     ],
-    "homepage": "https://github.com/infrangible-dev/m2-catalog-product-option-default",
+    "homepage": "https://www.infrangible.dev/modules/catalog-product-option-default",
     "authors": [
         {
             "name": "Andreas Knollmann",
@@ -24,9 +24,16 @@
         }
     ],
     "require": {
-        "php": ">=7.1",
-        "magento/framework": "~102.0.0|~103.0.0",
-        "infrangible/m2-foundation": "~2.2.0"
+        "php": ">=8.1",
+        "fewedev/base": "~2.4.3",
+        "infrangible/m2-foundation": "~3.0.3",
+        "magento/framework": "~103.0.6",
+        "magento/module-catalog": "~104.0.6",
+        "magento/module-quote": "~101.2.6",
+        "magento/module-ui": "~101.2.6"
+    },
+    "require-dev": {
+        "infrangible/phpstan-magento": "~1.2.0"
     },
     "autoload": {
         "files": [
